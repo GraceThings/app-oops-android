@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">Cobalto profundo</string>
     <string name="setting_color_amethyst">Púrpura radiante</string>
     <string name="setting_color_amber">Ámbar atardecer</string>
+    <string name="setting_color_rose">Rosa sakura</string>
+    <string name="setting_color_ocean">Turquesa nórdico</string>
+    <string name="setting_color_crimson">Coral bermellón</string>
+    <string name="setting_color_slate">Pizarra minimal</string>
     <string name="setting_language_title">Idioma</string>
     <string name="setting_language_dialog_title">Elegir idioma</string>
     <string name="setting_language_system">Seguir al sistema</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">%1$d interceptaciones</string>
     <string name="stats_trend_empty">No hay registros en este período</string>
     <string name="stats_audit_entry_desc">Ver el registro completo de interceptación de permisos</string>
+    <string name="setting_floating_nav_title">Barra de navegación flotante</string>
+    <string name="setting_floating_nav_desc">Cambiar la navegación inferior a una barra flotante Material 3 Expressive</string>
 </resources>

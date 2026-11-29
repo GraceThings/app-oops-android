@@ -12,16 +12,30 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Dashboard
@@ -32,8 +46,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.gracethings.appoops.data.preference.LanguagePreferences
 import io.github.gracethings.appoops.data.repository.AppRepository
@@ -48,6 +68,7 @@ import io.github.gracethings.appoops.ui.screen.CommunityRulesScreen
 import io.github.gracethings.appoops.ui.screen.DashboardScreen
 import io.github.gracethings.appoops.ui.screen.SettingsScreen
 import io.github.gracethings.appoops.ui.theme.AppOopsTheme
+import io.github.gracethings.appoops.ui.theme.LocalFloatingNavBottomPadding
 import io.github.gracethings.appoops.ui.theme.ThemePreferences
 import io.github.gracethings.appoops.util.PackageUtils
 
@@ -206,6 +227,7 @@ fun AppOopsMainApp(
 
     val shizukuStatus by ShizukuManager.status.collectAsState()
     val isGuardEnabled by io.github.gracethings.appoops.data.preference.AlertPreferences.isGuardEnabled.collectAsState()
+    val isFloatingNavBarEnabled by ThemePreferences.isFloatingNavBarEnabled.collectAsState()
 
 
     // Auto-start or stop monitor service based on user preference and Shizuku status
@@ -271,7 +293,7 @@ fun AppOopsMainApp(
 
     Scaffold(
         bottomBar = {
-            if (!isFullScreen) {
+            if (!isFullScreen && !isFloatingNavBarEnabled) {
                 NavigationBar {
                     NavigationBarItem(
                         selected = currentScreen is Screen.Dashboard,
@@ -301,12 +323,27 @@ fun AppOopsMainApp(
             }
         }
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            AnimatedContent(
+        val layoutDirection = LocalLayoutDirection.current
+        val showFloatingToolbar = !isFullScreen && isFloatingNavBarEnabled
+        val floatingBottomPadding = if (showFloatingToolbar) {
+            innerPadding.calculateBottomPadding() + 92.dp
+        } else {
+            0.dp
+        }
+
+        Box(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        start = innerPadding.calculateStartPadding(layoutDirection),
+                        end = innerPadding.calculateEndPadding(layoutDirection),
+                        bottom = if (showFloatingToolbar) 0.dp else innerPadding.calculateBottomPadding()
+                    )
+            ) {
+                CompositionLocalProvider(LocalFloatingNavBottomPadding provides floatingBottomPadding) {
+                    AnimatedContent(
                 targetState = currentScreen,
                 transitionSpec = {
                     val fromOrder = initialState.getOrder()
@@ -411,6 +448,95 @@ fun AppOopsMainApp(
                             )
                         }
                     )
+                }
+            }
+                }
+            }
+
+            AnimatedVisibility(
+                visible = showFloatingToolbar,
+                enter = fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 2 },
+                exit = fadeOut(tween(180)) + slideOutVertically(tween(220)) { it / 2 },
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) {
+                FloatingNavigationToolbar(
+                    currentScreen = currentScreen,
+                    onSelectScreen = { currentScreen = it }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun FloatingNavigationToolbar(
+    currentScreen: Screen,
+    onSelectScreen: (Screen) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val items: List<Triple<Screen, ImageVector, String>> = listOf(
+        Triple(Screen.Dashboard, Icons.Default.Dashboard, stringResource(R.string.dashboard)),
+        Triple(Screen.Apps, Icons.Default.Apps, stringResource(R.string.apps)),
+        Triple(Screen.Batch, Icons.Default.Layers, stringResource(R.string.batch_rules)),
+        Triple(Screen.Settings, Icons.Default.Settings, stringResource(R.string.settings))
+    )
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(
+                horizontal = FloatingToolbarDefaults.ScreenOffset,
+                vertical = FloatingToolbarDefaults.ScreenOffset
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        HorizontalFloatingToolbar(
+            expanded = true,
+            colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                items.forEach { (screen, icon, label) ->
+                    val selected = currentScreen == screen
+                    val containerColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            Color.Transparent
+                        },
+                        animationSpec = tween(durationMillis = 220),
+                        label = "floating_nav_bg"
+                    )
+                    val contentColor by animateColorAsState(
+                        targetValue = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                        },
+                        animationSpec = tween(durationMillis = 220),
+                        label = "floating_nav_fg"
+                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = containerColor,
+                        contentColor = contentColor,
+                        modifier = Modifier
+                            .width(56.dp)
+                            .height(44.dp)
+                            .clip(CircleShape)
+                            .clickable { onSelectScreen(screen) }
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = label
+                            )
+                        }
+                    }
                 }
             }
         }

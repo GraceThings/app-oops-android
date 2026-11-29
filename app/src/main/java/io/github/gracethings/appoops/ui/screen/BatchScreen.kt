@@ -26,6 +26,7 @@ import io.github.gracethings.appoops.R
 import io.github.gracethings.appoops.data.model.BatchSuiteType
 import io.github.gracethings.appoops.data.preference.SubscriptionPreferences
 import io.github.gracethings.appoops.data.repository.CommunityRuleRepository
+import io.github.gracethings.appoops.ui.theme.LocalFloatingNavBottomPadding
 
 @Composable
 fun BatchScreen(
@@ -36,10 +37,12 @@ fun BatchScreen(
     val subscriptions by SubscriptionPreferences.subscriptions.collectAsState()
     val communityRules by CommunityRuleRepository.rulesFlow.collectAsState()
 
+    val floatingBottomPadding = LocalFloatingNavBottomPadding.current
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
@@ -57,7 +60,7 @@ fun BatchScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(bottom = 24.dp)
+            contentPadding = PaddingValues(bottom = 24.dp + floatingBottomPadding)
         ) {
             item {
                 Card(

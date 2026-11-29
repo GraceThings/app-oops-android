@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">深邃海藍</string>
     <string name="setting_color_amethyst">活力幻紫</string>
     <string name="setting_color_amber">溫暖日落</string>
+    <string name="setting_color_rose">緋櫻玫瑰</string>
+    <string name="setting_color_ocean">青嵐滄海</string>
+    <string name="setting_color_crimson">硃砂珊瑚</string>
+    <string name="setting_color_slate">極簡岩灰</string>
     <string name="setting_language_title">應用語言</string>
     <string name="setting_language_dialog_title">選擇應用語言</string>
     <string name="setting_language_system">跟隨系統</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">時段累計 %1$d 次</string>
     <string name="stats_trend_empty">該時段暫無攔截記錄</string>
     <string name="stats_audit_entry_desc">查看完整權限攔截審計記錄</string>
+    <string name="setting_floating_nav_title">啟用懸浮導航欄</string>
+    <string name="setting_floating_nav_desc">將底部導航欄切換為 Material 3 Expressive 懸浮工具欄</string>
 </resources>

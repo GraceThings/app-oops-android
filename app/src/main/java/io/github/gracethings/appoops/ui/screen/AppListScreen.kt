@@ -27,6 +27,7 @@ import io.github.gracethings.appoops.data.repository.AppRepository
 import io.github.gracethings.appoops.data.shizuku.ShizukuManager
 import io.github.gracethings.appoops.data.shizuku.ShizukuState
 import io.github.gracethings.appoops.ui.components.AppListItemCard
+import io.github.gracethings.appoops.ui.theme.LocalFloatingNavBottomPadding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -105,10 +106,12 @@ fun AppListScreen(
         }
     }
 
+    val floatingBottomPadding = LocalFloatingNavBottomPadding.current
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
     ) {
         // Header
         Text(
@@ -240,7 +243,7 @@ fun AppListScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(vertical = 8.dp),
+                        contentPadding = PaddingValues(top = 8.dp, bottom = 16.dp + floatingBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         items(filteredApps, key = { it.packageName }) { app ->

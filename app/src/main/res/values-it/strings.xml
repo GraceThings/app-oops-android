@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">Cobalto profondo</string>
     <string name="setting_color_amethyst">Viola radioso</string>
     <string name="setting_color_amber">Ambra tramonto</string>
+    <string name="setting_color_rose">Rosa sakura</string>
+    <string name="setting_color_ocean">Ottanio nordico</string>
+    <string name="setting_color_crimson">Corallo vermiglio</string>
+    <string name="setting_color_slate">Ardesia minimal</string>
     <string name="setting_language_title">Lingua</string>
     <string name="setting_language_dialog_title">Scegli lingua</string>
     <string name="setting_language_system">Segui sistema</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">%1$d intercettazioni</string>
     <string name="stats_trend_empty">Nessuna intercettazione in questo periodo</string>
     <string name="stats_audit_entry_desc">Visualizza il registro completo delle intercettazioni</string>
+    <string name="setting_floating_nav_title">Barra di navigazione mobile</string>
+    <string name="setting_floating_nav_desc">Usa la barra degli strumenti mobile Material 3 Expressive in basso</string>
 </resources>

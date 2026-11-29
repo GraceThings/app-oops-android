@@ -3,10 +3,11 @@
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -29,26 +30,7 @@ fun AppOopsTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
         else -> {
-            val primaryColor = themeAccent.color
-            if (darkTheme) {
-                darkColorScheme(
-                    primary = primaryColor,
-                    secondary = SecondaryDark,
-                    tertiary = TertiaryDark,
-                    background = BackgroundDark,
-                    surface = SurfaceDark,
-                    error = ErrorDark
-                )
-            } else {
-                lightColorScheme(
-                    primary = primaryColor,
-                    secondary = SecondaryLight,
-                    tertiary = TertiaryLight,
-                    background = BackgroundLight,
-                    surface = SurfaceLight,
-                    error = ErrorLight
-                )
-            }
+            if (darkTheme) themeAccent.palette.dark else themeAccent.palette.light
         }
     }
 
@@ -70,4 +52,3 @@ fun AppOopsTheme(
         content = content
     )
 }
-

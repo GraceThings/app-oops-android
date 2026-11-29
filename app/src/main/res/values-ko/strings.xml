@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">딥 코발트</string>
     <string name="setting_color_amethyst">래디언트 퍼플</string>
     <string name="setting_color_amber">선셋 앰버</string>
+    <string name="setting_color_rose">사쿠라 로즈</string>
+    <string name="setting_color_ocean">노르딕 틸</string>
+    <string name="setting_color_crimson">버밀리온 코랄</string>
+    <string name="setting_color_slate">미니멀 슬레이트</string>
     <string name="setting_language_title">언어</string>
     <string name="setting_language_dialog_title">언어 선택</string>
     <string name="setting_language_system">시스템 설정 따르기</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">기간 누적 %1$d회</string>
     <string name="stats_trend_empty">이 기간에 차단 기록이 없습니다</string>
     <string name="stats_audit_entry_desc">전체 권한 차단 감사 기록 보기</string>
+    <string name="setting_floating_nav_title">플로팅 내비게이션 바</string>
+    <string name="setting_floating_nav_desc">하단 내비게이션을 Material 3 Expressive 플로팅 툴바로 전환</string>
 </resources>

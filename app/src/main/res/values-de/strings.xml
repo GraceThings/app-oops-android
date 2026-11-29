@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">Tiefkobalt</string>
     <string name="setting_color_amethyst">Strahlendes Violett</string>
     <string name="setting_color_amber">Abendrot-Bernstein</string>
+    <string name="setting_color_rose">Sakura-Rosé</string>
+    <string name="setting_color_ocean">Nordisches Petrol</string>
+    <string name="setting_color_crimson">Zinnober-Koralle</string>
+    <string name="setting_color_slate">Minimal-Schiefer</string>
     <string name="setting_language_title">Sprache</string>
     <string name="setting_language_dialog_title">Sprache wählen</string>
     <string name="setting_language_system">Systemstandard</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">%1$d Blockierungen</string>
     <string name="stats_trend_empty">Keine Blockierungen in diesem Zeitraum</string>
     <string name="stats_audit_entry_desc">Vollständiges Protokoll der Berechtigungsblockierungen ansehen</string>
+    <string name="setting_floating_nav_title">Schwebende Navigationsleiste</string>
+    <string name="setting_floating_nav_desc">Untere Navigation als schwebende Material 3 Expressive-Symbolleiste anzeigen</string>
 </resources>

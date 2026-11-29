@@ -5,8 +5,10 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -14,6 +16,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Feedback
@@ -22,6 +26,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,6 +36,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.gracethings.appoops.BuildConfig
@@ -38,6 +45,7 @@ import io.github.gracethings.appoops.R
 import io.github.gracethings.appoops.data.preference.AppLanguage
 import io.github.gracethings.appoops.data.preference.LanguagePreferences
 import io.github.gracethings.appoops.service.AppOpsMonitorService
+import io.github.gracethings.appoops.ui.theme.LocalFloatingNavBottomPadding
 import io.github.gracethings.appoops.ui.theme.ThemeAccent
 import io.github.gracethings.appoops.ui.theme.ThemeMode
 import io.github.gracethings.appoops.ui.theme.ThemePreferences
@@ -50,6 +58,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val currentMode by ThemePreferences.themeMode.collectAsState()
     val currentAccent by ThemePreferences.themeAccent.collectAsState()
+    val isFloatingNavBarEnabled by ThemePreferences.isFloatingNavBarEnabled.collectAsState()
     val currentLanguage by LanguagePreferences.language.collectAsState()
     var showLanguageDialog by remember { mutableStateOf(false) }
 
@@ -75,12 +84,18 @@ fun SettingsScreen(
     }
 
     val scrollState = rememberScrollState()
+    val floatingBottomPadding = LocalFloatingNavBottomPadding.current
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(16.dp),
+            .padding(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp,
+                bottom = 16.dp + floatingBottomPadding
+            ),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
@@ -487,40 +502,127 @@ fun SettingsScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Row(
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceAround
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ThemeAccent.entries.forEach { accent ->
-                        val isSelected = currentAccent == accent
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable { ThemePreferences.setThemeAccent(context, accent) }
-                                .padding(8.dp)
+                    ThemeAccent.entries.chunked(3).forEach { rowAccents ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(accent.color),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                if (isSelected) {
-                                    Surface(
-                                        shape = CircleShape,
-                                        color = MaterialTheme.colorScheme.surface,
-                                        modifier = Modifier.size(12.dp)
-                                    ) {}
+                            rowAccents.forEach { accent ->
+                                val isSelected = currentAccent == accent
+                                val isDynamic = accent == ThemeAccent.DYNAMIC
+                                val swatchTop = if (isDynamic) MaterialTheme.colorScheme.primaryContainer else accent.palette.swatchContainer
+                                val swatchBottomLeft = if (isDynamic) MaterialTheme.colorScheme.primary else accent.palette.swatchPrimary
+                                val swatchBottomRight = if (isDynamic) MaterialTheme.colorScheme.tertiary else accent.palette.swatchTertiary
+
+                                Surface(
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = if (isSelected) {
+                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                                    } else {
+                                        MaterialTheme.colorScheme.surface.copy(alpha = 0.45f)
+                                    },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .then(
+                                            if (isSelected) {
+                                                Modifier.border(
+                                                    width = 1.5.dp,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    shape = RoundedCornerShape(16.dp)
+                                                )
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
+                                        .clickable { ThemePreferences.setThemeAccent(context, accent) }
+                                ) {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .clip(CircleShape),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Canvas(modifier = Modifier.fillMaxSize()) {
+                                                drawArc(
+                                                    color = swatchTop,
+                                                    startAngle = 180f,
+                                                    sweepAngle = 180f,
+                                                    useCenter = true
+                                                )
+                                                drawArc(
+                                                    color = swatchBottomLeft,
+                                                    startAngle = 90f,
+                                                    sweepAngle = 90f,
+                                                    useCenter = true
+                                                )
+                                                drawArc(
+                                                    color = swatchBottomRight,
+                                                    startAngle = 0f,
+                                                    sweepAngle = 90f,
+                                                    useCenter = true
+                                                )
+                                            }
+                                            if (isSelected) {
+                                                Surface(
+                                                    shape = CircleShape,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(20.dp)
+                                                ) {
+                                                    Box(contentAlignment = Alignment.Center) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.Check,
+                                                            contentDescription = null,
+                                                            tint = MaterialTheme.colorScheme.onPrimary,
+                                                            modifier = Modifier.size(13.dp)
+                                                        )
+                                                    }
+                                                }
+                                            } else if (isDynamic) {
+                                                Surface(
+                                                    shape = CircleShape,
+                                                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                                                    modifier = Modifier.size(20.dp)
+                                                ) {
+                                                    Box(contentAlignment = Alignment.Center) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.AutoAwesome,
+                                                            contentDescription = null,
+                                                            tint = MaterialTheme.colorScheme.primary,
+                                                            modifier = Modifier.size(13.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Text(
+                                            text = stringResource(accent.labelRes),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isSelected) {
+                                                MaterialTheme.colorScheme.onPrimaryContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurface
+                                            },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
                                 }
                             }
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(accent.labelRes).take(4),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            )
+                            repeat(3 - rowAccents.size) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }
@@ -565,6 +667,53 @@ fun SettingsScreen(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                // Floating Navigation Bar Toggle
+                Spacer(modifier = Modifier.height(10.dp))
+
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            ThemePreferences.setFloatingNavBarEnabled(context, !isFloatingNavBarEnabled)
+                        }
+                        .padding(horizontal = 8.dp, vertical = 8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.SmartButton,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.setting_floating_nav_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.setting_floating_nav_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Switch(
+                        checked = isFloatingNavBarEnabled,
+                        onCheckedChange = { enabled ->
+                            ThemePreferences.setFloatingNavBarEnabled(context, enabled)
+                        }
                     )
                 }
             }

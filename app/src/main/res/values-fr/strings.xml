@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">Cobalt profond</string>
     <string name="setting_color_amethyst">Violet radieux</string>
     <string name="setting_color_amber">Ambre crépuscule</string>
+    <string name="setting_color_rose">Rose sakura</string>
+    <string name="setting_color_ocean">Sarcelle nordique</string>
+    <string name="setting_color_crimson">Corail vermillon</string>
+    <string name="setting_color_slate">Ardoise minimal</string>
     <string name="setting_language_title">Langue</string>
     <string name="setting_language_dialog_title">Choisir la langue</string>
     <string name="setting_language_system">Suivre le système</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">%1$d interceptions</string>
     <string name="stats_trend_empty">Aucune interception sur cette période</string>
     <string name="stats_audit_entry_desc">Voir le journal complet des interceptions</string>
+    <string name="setting_floating_nav_title">Barre de navigation flottante</string>
+    <string name="setting_floating_nav_desc">Remplacer la barre inférieure par une barre flottante Material 3 Expressive</string>
 </resources>

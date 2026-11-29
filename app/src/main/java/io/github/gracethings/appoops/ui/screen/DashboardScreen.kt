@@ -31,6 +31,7 @@ import io.github.gracethings.appoops.service.AppOpsMonitorService
 import io.github.gracethings.appoops.ui.components.InterceptionTrendBoard
 import io.github.gracethings.appoops.ui.components.ShizukuStatusCard
 import io.github.gracethings.appoops.ui.components.TopInterceptedAppsBoard
+import io.github.gracethings.appoops.ui.theme.LocalFloatingNavBottomPadding
 import kotlinx.coroutines.launch
 
 @Composable
@@ -58,12 +59,18 @@ fun DashboardScreen(
     }
 
     val scrollState = rememberScrollState()
+    val floatingBottomPadding = LocalFloatingNavBottomPadding.current
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(16.dp),
+            .padding(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp,
+                bottom = 16.dp + floatingBottomPadding
+            ),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Hero Title

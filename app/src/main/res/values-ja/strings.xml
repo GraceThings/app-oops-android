@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">ディープコバルト</string>
     <string name="setting_color_amethyst">ラディアントパープル</string>
     <string name="setting_color_amber">サンセットアンバー</string>
+    <string name="setting_color_rose">サクラローズ</string>
+    <string name="setting_color_ocean">ノルディックティール</string>
+    <string name="setting_color_crimson">バーミリオンコーラル</string>
+    <string name="setting_color_slate">ミニマルスレート</string>
     <string name="setting_language_title">言語</string>
     <string name="setting_language_dialog_title">言語を選択</string>
     <string name="setting_language_system">システムに従う</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">期間計 %1$d 回</string>
     <string name="stats_trend_empty">この期間の遮断記録はありません</string>
     <string name="stats_audit_entry_desc">すべての権限遮断監査ログを表示</string>
+    <string name="setting_floating_nav_title">フローティングナビゲーションバー</string>
+    <string name="setting_floating_nav_desc">下部ナビゲーションを Material 3 Expressive フローティングツールバーに切り替え</string>
 </resources>

@@ -187,6 +187,10 @@
     <string name="setting_color_cobalt">Deep Cobalt</string>
     <string name="setting_color_amethyst">Radiant Purple</string>
     <string name="setting_color_amber">Sunset Amber</string>
+    <string name="setting_color_rose">Sakura Rose</string>
+    <string name="setting_color_ocean">Nordic Teal</string>
+    <string name="setting_color_crimson">Vermilion Coral</string>
+    <string name="setting_color_slate">Minimal Slate</string>
     <string name="setting_language_title">Language</string>
     <string name="setting_language_dialog_title">Choose Language</string>
     <string name="setting_language_system">Follow System</string>
@@ -301,4 +305,6 @@
     <string name="stats_range_total_format">%1$d interceptions</string>
     <string name="stats_trend_empty">No interceptions recorded in this period</string>
     <string name="stats_audit_entry_desc">View complete permission interception audit records</string>
+    <string name="setting_floating_nav_title">Floating Navigation Bar</string>
+    <string name="setting_floating_nav_desc">Switch bottom navigation to a Material 3 Expressive floating toolbar</string>
 </resources>
